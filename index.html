@@ -159,12 +159,9 @@ body{margin:0;background:#000}
 </div>
 </div>
 </div>
-<div id="mm-game" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:7;flex-direction:column;background:#000;color:#fff;font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:300;-webkit-font-smoothing:antialiased">
-<div style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;padding:env(safe-area-inset-top,0) 8px 0 14px;border-bottom:1px solid rgba(255,255,255,.2);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.55);white-space:nowrap">
-<span style="overflow:hidden;text-overflow:ellipsis"><span class="mm-hide-sm">02 / Projects / </span><span id="mm-game-t" style="color:#fff"></span> <span data-mm="gameStat"></span></span>
-<span style="flex:none;display:flex;gap:6px"><a class="mm-btn" id="mm-game-o" target="_blank" rel="noopener" style="min-height:30px;padding:0 10px;text-decoration:none">[ New tab ]</a><button type="button" class="mm-btn" id="mm-game-x" style="min-height:30px;padding:0 10px">[ Exit ]</button></span>
-</div>
-<iframe id="mm-game-f" title="Project" allow="fullscreen; autoplay; gamepad" style="flex:1 1 auto;display:block;width:100%;min-height:0;border:0;background:#000"></iframe>
+<div id="mm-game" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:7;background:#000;color:#fff;font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:300;-webkit-font-smoothing:antialiased">
+<iframe id="mm-game-f" title="Project" allow="fullscreen; autoplay; gamepad" style="position:absolute;top:0;left:0;width:100%;height:100%;display:block;border:0;background:#000"></iframe>
+<button type="button" id="mm-game-x" aria-label="Exit game" title="Exit (Esc)" style="position:absolute;top:calc(env(safe-area-inset-top,0px) + 6px);right:calc(env(safe-area-inset-right,0px) + 6px);z-index:1;width:28px;height:28px;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:0;background:rgba(0,0,0,.35);color:rgba(255,255,255,.7);font:300 14px/26px 'JetBrains Mono',ui-monospace,monospace;cursor:pointer;opacity:.55;transition:opacity .2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.55" onfocus="this.style.opacity=1" onblur="this.style.opacity=.55">&#215;</button>
 </div>
 <script>
 (function () {
@@ -1000,10 +997,8 @@ body{margin:0;background:#000}
     var gm = document.getElementById('mm-game'), gf = document.getElementById('mm-game-f'), gOpen = false;
     function gameOpen(n, it) {
       gOpen = true; on = false; cancelAnimationFrame(raf);
-      document.getElementById('mm-game-t').textContent = p2(n + 1) + ' ' + it.name;
-      set('gameStat', '· Loading'); document.getElementById('mm-game-o').href = it.href;
-      gf.title = it.name; gf.onload = function () { if (gOpen) { set('gameStat', '· Running'); try { gf.focus(); } catch (e) {} } };
-      gf.src = it.href; gm.style.display = 'flex'; document.getElementById('mm-game-x').focus();
+      gf.title = it.name; gf.onload = function () { if (gOpen) { try { gf.focus(); } catch (e) {} } };
+      gf.src = it.href; gm.style.display = 'block';
     }
     function gameClose() {
       if (!gOpen) return;
